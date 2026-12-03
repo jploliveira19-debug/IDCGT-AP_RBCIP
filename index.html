@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Não envia o endereço da página para outros sites (inclusive o Google). -->
+  <meta name="referrer" content="no-referrer">
+  <!-- Só carrega arquivos deste próprio site e só conversa com o Google Apps Script. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>IDCGT-AP | RBCIP — Questionário</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <p class="topo-inst">Universidade de Brasília · Mestrado Profissional em Administração Pública</p>
+      <p class="topo-proj">IDCGT-AP · Aplicação na RBCIP · CAAE 01258726.4.0000.5540</p>
+    </div>
+  </header>
+
+  <main id="principal" class="container">
+
+    <noscript>
+      <div class="aviso aviso-erro">Este questionário precisa de JavaScript ativado no navegador.</div>
+    </noscript>
+
+    <!-- =================== 1. TCLE + AVISO + CONSENTIMENTO =================== -->
+    <section id="tela-consentimento" class="tela" aria-labelledby="titulo-tcle">
+
+      <div class="barra-downloads" role="group" aria-label="Documentos para download">
+        <a id="link-pdf-tcle" class="botao botao-secundario" href="docs/TCLE_IDCGT_AP_RBCIP.pdf" download>⬇ Baixar TCLE em PDF</a>
+        <a id="link-pdf-aviso" class="botao botao-secundario" href="docs/Aviso_Privacidade_IDCGT_AP_RBCIP.pdf" download>⬇ Baixar Aviso de Privacidade em PDF</a>
+      </div>
+
+      <article class="documento" id="tcle">
+        <h1 id="titulo-tcle" tabindex="-1">Termo de Consentimento Livre e Esclarecido</h1>
+        <p class="subtitulo">Aplicação do IDCGT AP no setor administrativo da RBCIP</p>
+        <p class="meta">CAAE 01258726.4.0000.5540. Parecer ético favorável: <span id="parecer" class="parecer-pendente">[INSERIR NÚMERO E DATA ANTES DA PUBLICAÇÃO]</span>.</p>
+
+        <p>Você está sendo convidado a participar da pesquisa <em>Gestão por Competências em uma Instituição Científica Tecnológica e de Inovação: Desenvolvimento evidências de validade de conteúdo e aplicação do IDCGT AP na RBCIP</em>, de responsabilidade de João Pedro de Lima Oliveira, estudante do Mestrado Profissional em Administração Pública da Universidade de Brasília, sob orientação de Prof. Dr. Thiago Gomes Nascimento.</p>
+
+        <h2>Objetivo e participação</h2>
+        <p>Esta etapa aplicará o IDCGT-AP para descrever, de forma agregada, competências transversais, competências gerenciais e práticas organizacionais percebidas entre profissionais e bolsistas ativos com atuação regular no setor administrativo da RBCIP.</p>
+        <p>Sua participação consiste em responder a um questionário eletrônico com duração aproximada de 15 a 20 minutos. As questões abertas são facultativas e nenhuma pergunta precisa ser respondida para que você possa concluir ou interromper a participação.</p>
+
+        <h2>Vínculos do pesquisador e do orientador</h2>
+        <p>O pesquisador atua como bolsista Pesquisador Sênior Nível B e auxilia a Diretoria Administrativo-Financeira no eixo de gestão de pessoas, inclusive no ingresso, controle de pessoal e preparação de folhas de pagamento. Por isso, não preparará a lista de convidados, não enviará convites ou lembretes, não acompanhará adesões e não receberá informação sobre quem participou.</p>
+        <p>O setor de Recursos Humanos realizará o envio por profissional designado que não seja o pesquisador, não esteja sob sua supervisão e não exerça chefia direta sobre os convidados. O orientador é bolsista da RBCIP, mas não exerce chefia, coordenação de projetos, avaliação, permanência ou pagamento dos potenciais participantes. Ele receberá somente material anonimizado ou agregado.</p>
+
+        <h2>Voluntariedade</h2>
+        <p>Participar é uma decisão voluntária. Você poderá recusar, deixar perguntas sem resposta ou interromper o preenchimento antes do envio, sem justificativa e sem consequência sobre vínculo, remuneração, avaliação, distribuição de atividades ou oportunidades profissionais. Chefias e direção não receberão informação sobre quem respondeu ou deixou de responder.</p>
+
+        <h2>Riscos e medidas de proteção</h2>
+        <p>Você poderá sentir cansaço, desconforto ou constrangimento ao refletir sobre seu trabalho. Como a RBCIP possui população reduzida e será identificada nominalmente, existe risco residual de reconhecimento indireto pela combinação de características ou pelo conteúdo de respostas abertas. Também há risco de falha tecnológica ou acesso indevido.</p>
+        <p>Para reduzir esses riscos, o formulário não solicitará nome, matrícula, e-mail, telefone ou código individual. Idade e tempos de atuação serão coletados por faixas; grupos com menos de cinco respostas não serão divulgados separadamente; e relatos identificáveis serão parafraseados ou omitidos. Não mencione nomes, projetos sigilosos ou fatos capazes de identificar terceiros.</p>
+
+        <h2>Plataforma e dados técnicos</h2>
+        <p>A página será hospedada no GitHub Pages. As respostas serão transmitidas por Google Apps Script e armazenadas temporariamente em Google Sheets, em conta de uso exclusivo do pesquisador, protegida por autenticação em dois fatores. Não será necessário entrar em conta Google ou GitHub.</p>
+        <p>O código da pesquisa não gravará nome, e-mail, conta de acesso, IP, geolocalização, cookies próprios, identificador persistente do dispositivo ou carimbo de data e hora no banco analítico. GitHub e Google poderão processar automaticamente dados técnicos e registros de segurança segundo suas próprias políticas. Esses registros de infraestrutura não integrarão o banco da pesquisa nem serão disponibilizados ao pesquisador pela aplicação.</p>
+        <p>Política do GitHub: <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement</a><br>
+        Política do Google: <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=pt-BR</a></p>
+
+        <h2>Armazenamento e confidencialidade</h2>
+        <p>Encerrada a coleta, as respostas serão exportadas para arquivo local criptografado, fora de pasta sincronizada. Em seguida, serão excluídos os registros controláveis do Google Sheets, Drive e Apps Script, a lixeira será esvaziada, o endpoint será desativado e a página será despublicada.</p>
+        <p>O banco local será acessado somente pelo pesquisador. O orientador receberá dados anonimizados ou resultados agregados. Os arquivos essenciais serão mantidos por cinco anos e depois eliminados de forma segura.</p>
+
+        <h2>Identificação da RBCIP e divulgação</h2>
+        <p>A RBCIP será identificada nominalmente na dissertação e poderá ser mencionada em publicações. Os resultados serão apresentados de forma agregada e não poderão ser utilizados para ranking, sanção, remuneração, seleção, progressão, desligamento ou avaliação individual.</p>
+
+        <h2>Benefícios custos e ressarcimento</h2>
+        <p>Não há benefício individual direto garantido nem pagamento. A pesquisa poderá contribuir para identificar prioridades coletivas de desenvolvimento e aperfeiçoar o diagnóstico. Não são previstas despesas obrigatórias. Se houver gasto diretamente decorrente da participação, você poderá solicitar ressarcimento ao pesquisador, mediante comprovação. Permanecem assegurados assistência e indenização em caso de dano diretamente relacionado à pesquisa, nos termos aplicáveis.</p>
+
+        <h2>Retirada e exclusão da resposta</h2>
+        <p>Você poderá interromper sua participação antes de selecionar Enviar. Como não será coletado identificador capaz de localizar uma submissão específica, depois do envio não será possível reconhecer e excluir individualmente sua resposta. Essa limitação é informada antes da decisão de participar.</p>
+
+        <h2>Acesso aos resultados</h2>
+        <p>Após a conclusão, você receberá acesso a uma síntese executiva dos resultados agregados, encaminhada pelo setor de Recursos Humanos da RBCIP pelo mesmo canal utilizado no convite.</p>
+
+        <h2>Cópia deste termo</h2>
+        <p>Antes de registrar sua decisão, utilize o botão <strong>Baixar TCLE em PDF</strong> disponível no início da página. Você poderá salvar ou imprimir a cópia. O questionário somente será liberado depois de sua manifestação de concordância.</p>
+
+        <h2>Contatos</h2>
+        <p>Pesquisador responsável: João Pedro de Lima Oliveira. Telefone: (86) 99946-8030. E-mails: jploliveira19@gmail.com e joaopedro@rbcip.org.</p>
+        <p>Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília: cep_chs@unb.br; telefone (61) 3107-1592; atendimento de segunda a sexta-feira, das 8h às 14h.</p>
+      </article>
+
+      <details class="documento documento-aviso" id="aviso-privacidade">
+        <summary><span>Aviso de Privacidade e Proteção de Dados</span> <span class="summary-dica">(clique para abrir)</span></summary>
+        <p class="meta">Este aviso explica o fluxo técnico dos dados. Ele complementa o TCLE e não o substitui.</p>
+
+        <h2>Dados da pesquisa</h2>
+        <div class="tabela-rolavel">
+          <table>
+            <thead><tr><th scope="col">Categoria</th><th scope="col">Tratamento previsto</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Respostas coletadas</th><td>Respostas às 41 questões, inclusive campos abertos facultativos, e indicador técnico de conclusão sem identificador pessoal.</td></tr>
+              <tr><th scope="row">Caracterização</th><td>Faixa etária, escolaridade, grupo amplo de atividades, responsabilidade de coordenação e tempos de atuação por faixas.</td></tr>
+              <tr><th scope="row">Dados não solicitados</th><td>Nome, matrícula, e-mail, telefone, conta Google, código individual, IP, geolocalização, dispositivo, cookies próprios e carimbo de data e hora.</td></tr>
+              <tr><th scope="row">Finalidade</th><td>Produzir diagnóstico descritivo e agregado das competências e práticas organizacionais percebidas na RBCIP.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Fluxo de armazenamento</h2>
+        <ol>
+          <li>O participante acessa uma página estática hospedada no GitHub Pages.</li>
+          <li>Após o consentimento, o navegador transmite as respostas por Google Apps Script.</li>
+          <li>As respostas ficam temporariamente em Google Sheets, em conta exclusiva do pesquisador com autenticação em dois fatores.</li>
+          <li>Ao encerrar a coleta, o pesquisador exporta o banco para arquivo local criptografado fora de pasta sincronizada e verifica sua integridade.</li>
+          <li>Depois da verificação, o pesquisador exclui os arquivos e registros controláveis da nuvem, esvazia a lixeira, desativa o endpoint e despublica a página de coleta.</li>
+          <li>O arquivo essencial será mantido por cinco anos e depois eliminado de forma segura.</li>
+        </ol>
+
+        <h2>Registros dos fornecedores</h2>
+        <p>GitHub e Google poderão processar automaticamente endereço IP, data e hora, navegador, dispositivo e registros de segurança conforme suas políticas. A aplicação não programará a gravação desses dados no banco analítico e o pesquisador não os utilizará na análise.</p>
+        <ul>
+          <li>GitHub: <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+          <li>Google: <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=pt-BR</a></li>
+        </ul>
+
+        <h2>Acesso e divulgação</h2>
+        <p>Somente o pesquisador terá acesso ao banco bruto. O orientador receberá dados anonimizados ou agregados. A RBCIP receberá apenas resultados agregados. Categorias com menos de cinco participantes serão suprimidas ou combinadas e respostas abertas serão revisadas antes da divulgação.</p>
+
+        <h2>Retirada da participação</h2>
+        <p>Você poderá sair antes do envio. Depois do envio, não será possível localizar e excluir uma resposta específica, porque o banco não conterá identificador individual.</p>
+
+        <h2>Contatos</h2>
+        <p>Pesquisador: João Pedro de Lima Oliveira; (86) 99946-8030; jploliveira19@gmail.com e joaopedro@rbcip.org.</p>
+        <p>CEP CHS UnB: cep_chs@unb.br; (61) 3107-1592; atendimento de segunda a sexta-feira, das 8h às 14h.</p>
+      </details>
+
+      <form id="form-consentimento" class="caixa-consentimento" novalidate>
+        <fieldset>
+          <legend>Registro eletrônico do consentimento</legend>
+          <label class="opcao-bloco">
+            <input type="radio" name="consentimento" value="sim">
+            <span>Li as informações, tive acesso à cópia em PDF e concordo voluntariamente em participar.</span>
+          </label>
+          <label class="opcao-bloco">
+            <input type="radio" name="consentimento" value="nao">
+            <span>Não concordo em participar. O questionário será encerrado.</span>
+          </label>
+        </fieldset>
+        <p class="local-data">Brasília, na data do preenchimento eletrônico.</p>
+        <p id="erro-consentimento" class="mensagem-erro" role="alert" hidden>Selecione uma das opções para registrar sua decisão.</p>
+        <button type="submit" class="botao botao-primario">Registrar decisão</button>
+      </form>
+    </section>
+
+    <!-- =================== 2. RECUSA =================== -->
+    <section id="tela-recusa" class="tela" hidden aria-labelledby="titulo-recusa">
+      <h1 id="titulo-recusa" tabindex="-1">Participação encerrada</h1>
+      <p>Você registrou que não concorda em participar. O questionário não foi aberto e nenhuma informação foi enviada.</p>
+      <p>Obrigado pela atenção. Você já pode fechar esta página.</p>
+    </section>
+
+    <!-- =================== 3. QUESTIONÁRIO =================== -->
+    <section id="tela-questionario" class="tela" hidden aria-labelledby="titulo-etapa">
+      <div class="progresso" aria-hidden="true"><div id="barra-progresso" class="progresso-barra"></div></div>
+      <p id="contador-etapa" class="contador-etapa"></p>
+      <h1 id="titulo-etapa" tabindex="-1"></h1>
+      <p id="instrucao-etapa" class="instrucao"></p>
+      <div id="perguntas"></div>
+
+      <div class="navegacao">
+        <button type="button" id="btn-voltar" class="botao botao-secundario">← Voltar</button>
+        <button type="button" id="btn-avancar" class="botao botao-primario">Avançar →</button>
+      </div>
+    </section>
+
+    <!-- =================== 4. RESULTADO DO ENVIO =================== -->
+    <section id="tela-sucesso" class="tela" hidden aria-labelledby="titulo-sucesso">
+      <h1 id="titulo-sucesso" tabindex="-1">Respostas registradas</h1>
+      <div class="aviso aviso-sucesso"><p>A gravação das suas respostas foi confirmada. Muito obrigado pela participação!</p></div>
+
+      <div id="oferta-feedback" hidden>
+        <h2>Devolutiva individual (opcional)</h2>
+        <p>Se quiser, você pode ver agora uma devolutiva gerada a partir das suas respostas sobre competências. Ela:</p>
+        <ul>
+          <li>aparece <strong>somente nesta tela, neste navegador</strong>;</li>
+          <li><strong>não</strong> é enviada por e-mail;</li>
+          <li><strong>não</strong> é registrada na planilha da pesquisa nem em nenhum outro lugar;</li>
+          <li>desaparece quando você encerrar, fechar ou recarregar a página.</li>
+        </ul>
+        <div class="navegacao">
+          <button type="button" id="btn-recusar-feedback" class="botao botao-secundario">Não, obrigado(a)</button>
+          <button type="button" id="btn-ver-feedback" class="botao botao-primario">Ver minha devolutiva</button>
+        </div>
+      </div>
+
+      <div id="sem-feedback" hidden>
+        <p>Você já pode fechar esta página.</p>
+      </div>
+    </section>
+
+    <section id="tela-feedback" class="tela" hidden aria-labelledby="titulo-feedback">
+      <h1 id="titulo-feedback" tabindex="-1">Sua devolutiva individual</h1>
+      <div id="conteudo-feedback"></div>
+      <div class="navegacao navegacao-fim">
+        <button type="button" id="btn-encerrar-feedback" class="botao botao-primario">Encerrar e apagar a devolutiva</button>
+      </div>
+    </section>
+
+    <section id="tela-fim" class="tela" hidden aria-labelledby="titulo-fim">
+      <h1 id="titulo-fim" tabindex="-1">Participação concluída</h1>
+      <p>Suas respostas foram registradas e nenhuma informação adicional ficou guardada neste navegador.</p>
+      <p>Obrigado! Você já pode fechar esta página.</p>
+    </section>
+
+    <div id="status-envio" class="sobreposicao" hidden role="status" aria-live="polite">
+      <div class="sobreposicao-caixa">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Enviando e confirmando a gravação…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Pesquisa IDCGT-AP · RBCIP · Esta página não usa cookies, não armazena dados no seu navegador e não solicita login.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/questionario.js"></script>
+  <script src="js/cursos-evg.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

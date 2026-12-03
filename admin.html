@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração — Teste e aprovação da devolutiva | IDCGT-AP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="topo topo-admin">
+    <div class="topo-conteudo">
+      <p class="topo-inst">Área do administrador · IDCGT-AP · RBCIP</p>
+      <p class="topo-proj">Teste e aprovação do modelo de devolutiva individual com respostas fictícias</p>
+    </div>
+  </header>
+
+  <main class="container container-largo">
+    <h1>Teste e aprovação da devolutiva</h1>
+    <div class="aviso aviso-info">
+      <p>Nesta página você testa o modelo de devolutiva usando <strong>apenas respostas fictícias</strong>. Nada daqui é gravado na planilha de respostas.</p>
+      <p>A devolutiva só é oferecida aos participantes depois que <strong>esta versão exata</strong> do modelo for aprovada. Qualquer alteração em textos, regras ou cursos muda a impressão digital do modelo e exige nova aprovação.</p>
+    </div>
+
+    <!-- ============ 1. Situação ============ -->
+    <section class="painel">
+      <h2>1. Situação atual</h2>
+      <dl class="dl-grade">
+        <dt>Versão do modelo neste site</dt><dd id="st-versao">—</dd>
+        <dt>Impressão digital deste modelo</dt><dd><code id="st-impressao">—</code></dd>
+        <dt>Endpoint configurado</dt><dd id="st-endpoint">—</dd>
+        <dt>Planilha (cabeçalho)</dt><dd id="st-planilha">—</dd>
+        <dt>Devolutiva no servidor</dt><dd id="st-servidor">—</dd>
+      </dl>
+      <button type="button" id="btn-status" class="botao botao-secundario">Consultar servidor</button>
+      <p id="st-cursos" class="aviso aviso-alerta" hidden></p>
+    </section>
+
+    <!-- ============ 2. Testes automáticos ============ -->
+    <section class="painel">
+      <h2>2. Testes automáticos das regras</h2>
+      <p class="instrucao">Verificam as regras R12, R25, R26 e R27 da Matriz com casos fictícios.</p>
+      <table class="tabela-testes">
+        <thead><tr><th>Teste</th><th>Regra</th><th>Resultado</th></tr></thead>
+        <tbody id="tbody-testes"></tbody>
+      </table>
+    </section>
+
+    <!-- ============ 3. Cenários fictícios ============ -->
+    <section class="painel">
+      <h2>3. Cenários fictícios</h2>
+      <p class="instrucao">Abra e confira <strong>todos</strong> os cenários obrigatórios. Você também pode montar um cenário manual ou sortear respostas.</p>
+      <div id="lista-cenarios" class="lista-cenarios"></div>
+
+      <details class="manual" id="manual">
+        <summary>Montar cenário manual</summary>
+        <div class="grade-manual" id="grade-manual"></div>
+        <div class="navegacao">
+          <button type="button" id="btn-aleatorio" class="botao botao-secundario">Sortear respostas</button>
+          <button type="button" id="btn-manual" class="botao botao-primario">Gerar devolutiva deste cenário</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 4. Pré-visualização ============ -->
+    <section class="painel" id="painel-previa">
+      <h2>4. Pré-visualização (como o participante verá)</h2>
+      <p id="previa-legenda" class="instrucao">Selecione um cenário acima.</p>
+      <div class="previa-moldura">
+        <div id="previa"></div>
+      </div>
+      <details class="manual">
+        <summary>Ver respostas fictícias usadas neste cenário</summary>
+        <pre id="previa-json" class="pre-json"></pre>
+      </details>
+    </section>
+
+    <!-- ============ 5. Aprovação ============ -->
+    <section class="painel painel-aprovacao">
+      <h2>5. Aprovação</h2>
+      <ul class="pendencias" id="pendencias"></ul>
+
+      <fieldset class="confirmacoes">
+        <legend>Confirmações do administrador</legend>
+        <label class="opcao-bloco"><input type="checkbox" id="ck-textos"><span>Li os textos da devolutiva e confirmo que não classificam deficiência, desempenho ou necessidade (R26).</span></label>
+        <label class="opcao-bloco"><input type="checkbox" id="ck-cursos"><span>Conferi os cursos EV.G sugeridos (nome, carga horária e link oficial ativo).</span></label>
+        <label class="opcao-bloco"><input type="checkbox" id="ck-persistencia"><span>Confirmo que a devolutiva é exibida só no navegador, sem e-mail e sem registro na planilha (R25 / C20).</span></label>
+      </fieldset>
+
+      <label class="campo" for="chave-admin">Chave de administração (definida no Apps Script — não fica salva nesta página)</label>
+      <input type="password" id="chave-admin" class="input" autocomplete="off" spellcheck="false">
+
+      <div class="navegacao">
+        <button type="button" id="btn-revogar" class="botao botao-perigo">Revogar aprovação</button>
+        <button type="button" id="btn-aprovar" class="botao botao-enviar" disabled>Aprovar e liberar devolutiva</button>
+      </div>
+      <p id="msg-aprovacao" role="status" aria-live="polite"></p>
+
+      <button type="button" id="btn-relatorio" class="botao botao-secundario">Baixar registro dos testes (.txt)</button>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/questionario.js"></script>
+  <script src="js/cursos-evg.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
