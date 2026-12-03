@@ -6,7 +6,7 @@
 window.CONFIG = {
   // URL do Web App do Google Apps Script (termina em /exec).
   // Veja o passo a passo no README.md.
-  ENDPOINT_URL: "COLE_AQUI_A_URL_DO_WEB_APP",
+  ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbyHmZxVtWtwxHqv6FePlC9eV71PvDReTRJoZZtRcMUZMXZFOvkah7XTGR3uwWpyXb0oyQ/exec",
 
   // Número e data do parecer ético favorável.
   // Enquanto estiver vazio, o site mostra o aviso "[INSERIR NÚMERO E DATA ANTES DA PUBLICAÇÃO]".
