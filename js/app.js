@@ -87,11 +87,6 @@
 
   /* ---------------- Consentimento ---------------- */
   function iniciarConsentimento() {
-    if (CFG.PARECER && CFG.PARECER.trim()) {
-      var p = $("parecer");
-      p.textContent = CFG.PARECER.trim();
-      p.className = "";
-    }
     $("link-pdf-tcle").href = CFG.PDF_TCLE;
     $("link-pdf-aviso").href = CFG.PDF_AVISO;
 
@@ -318,6 +313,20 @@
     $("btn-recusar-feedback").addEventListener("click", function () {
       apagarTudo();
       mostrarTela("tela-fim");
+    });
+    // PDF: usa a impressão do próprio navegador ("Salvar como PDF").
+    // Nada é enviado; o arquivo é gerado e salvo só no dispositivo do participante.
+    $("btn-pdf-feedback").addEventListener("click", function () {
+      $("data-feedback").textContent = new Date().toLocaleDateString("pt-BR");
+      var tituloOriginal = document.title;
+      document.title = "Devolutiva_IDCGT-AP_RBCIP";          // vira o nome sugerido do arquivo
+      var restaurar = function () {
+        document.title = tituloOriginal;
+        window.removeEventListener("afterprint", restaurar);
+      };
+      window.addEventListener("afterprint", restaurar);
+      window.print();
+      setTimeout(restaurar, 1000);                           // garantia para navegadores sem afterprint
     });
     $("btn-encerrar-feedback").addEventListener("click", function () {
       apagarTudo();
