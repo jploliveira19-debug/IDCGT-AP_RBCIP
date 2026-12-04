@@ -243,8 +243,24 @@ textarea:focus { border-color: var(--azul); }
 }
 
 /* ---------- Impressão (o participante pode imprimir o TCLE pelo navegador) ---------- */
+.so-impressao { display: none; }
+.dica-pdf { text-align: right; }
+
 @media print {
-  .topo, .barra-downloads, .caixa-consentimento, .rodape, .navegacao { display: none !important; }
-  body { background: #fff; }
+  .topo, .barra-downloads, .caixa-consentimento, .rodape, .navegacao, .dica-pdf, .sobreposicao { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .container { padding: 0; max-width: none; }
   .documento { box-shadow: none; border: 0; padding: 0; }
+
+  /* Devolutiva em PDF */
+  .so-impressao { display: block; }
+  .cabecalho-impressao { font-size: 9pt; color: var(--texto-suave); border-bottom: 1px solid var(--borda); padding-bottom: 6px; margin: 0 0 12px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fb-card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+  .fb-secao h3 { break-after: avoid; page-break-after: avoid; }
+  .fb-cursos a { color: var(--azul); text-decoration: none; }
+  .fb-cursos a::after { content: " — " attr(href); font-size: 8.5pt; color: var(--texto-suave); word-break: break-all; }
+  .fb-frequentes { columns: 2; }
 }
+
+@page { margin: 16mm 14mm; }
