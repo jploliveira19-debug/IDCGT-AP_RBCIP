@@ -6,6 +6,8 @@
  * O que ele faz:
  *  - POST {acao:"registrar"}       → valida e grava UMA linha por envio na aba Base_Respostas
  *                                     (uma coluna por pergunta, sem data/hora, IP ou identificador);
+ *  - POST {acao:"registrarRecusa"} → grava uma linha com o valor 1 na aba Registro_Recusas
+ *                                     (só a ocorrência da recusa; nada mais é aceito ou gravado);
  *  - POST {acao:"aprovarFeedback"} → (admin, com chave) libera a devolutiva para uma impressão
  *                                     digital específica do modelo;
  *  - POST {acao:"revogarFeedback"} → (admin, com chave) desliga a devolutiva;
@@ -22,6 +24,7 @@
  */
 
 var NOME_ABA = 'Base_Respostas';
+var NOME_ABA_RECUSAS = 'Registro_Recusas';   // criada automaticamente na primeira recusa
 
 var COLUNAS = ['concluido',
   'Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08',
@@ -65,6 +68,7 @@ function doPost(e) {
     var dados = JSON.parse(e.postData.contents);
     switch (dados.acao) {
       case 'registrar': return json_(registrar_(dados));
+      case 'registrarRecusa': return json_(registrarRecusa_());
       case 'aprovarFeedback': return json_(aprovarFeedback_(dados));
       case 'revogarFeedback': return json_(revogarFeedback_(dados));
       default: return json_({ ok: false, erro: 'Ação desconhecida.' });
@@ -143,6 +147,31 @@ function registrar_(dados) {
   }
 
   return { ok: true, feedback: feedbackAprovado_() };
+}
+
+/* =========================== Recusa (contagem anônima) =========================== */
+
+function registrarRecusa_() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, erro: 'Servidor ocupado.' };
+  try {
+    var aba = obterAbaRecusas_(true);
+    aba.getRange(aba.getLastRow() + 1, 1).setValue(1);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+function obterAbaRecusas_(criar) {
+  var planilha = SpreadsheetApp.getActiveSpreadsheet();
+  var aba = planilha.getSheetByName(NOME_ABA_RECUSAS);
+  if (!aba && criar) {
+    aba = planilha.insertSheet(NOME_ABA_RECUSAS);
+    aba.getRange(1, 1).setValue('recusa');
+  }
+  return aba;
 }
 
 /* =========================== Devolutiva: aprovação =========================== */
@@ -234,7 +263,9 @@ function verificarPlanilha_() {
     var aba = obterAba_();
     var m = mapaCabecalho_(aba);
     if (!m.ok) return { ok: false, aba: NOME_ABA, erro: 'colunas ausentes: ' + m.faltando.join(', ') };
-    return { ok: true, aba: NOME_ABA, colunas: COLUNAS.length, linhasRespostas: Math.max(aba.getLastRow() - m.linhaCabecalho, 0) };
+    var abaRecusas = obterAbaRecusas_(false);
+    return { ok: true, aba: NOME_ABA, colunas: COLUNAS.length, linhasRespostas: Math.max(aba.getLastRow() - m.linhaCabecalho, 0),
+             recusas: abaRecusas ? Math.max(abaRecusas.getLastRow() - 1, 0) : 0 };
   } catch (err) {
     return { ok: false, aba: NOME_ABA, erro: err.message };
   }
