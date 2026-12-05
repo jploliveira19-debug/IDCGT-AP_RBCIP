@@ -322,7 +322,7 @@
       else $("st-servidor").textContent = "Aprovada para OUTRA impressão (" + f.impressao + "). O modelo mudou: participantes NÃO veem a devolutiva até nova aprovação.";
       var p = j.planilha || {};
       $("st-planilha").textContent = p.ok
-        ? "OK — aba “" + p.aba + "”, " + p.colunas + " colunas, " + p.linhasRespostas + " linha(s) de resposta"
+        ? "OK — aba “" + p.aba + "”, " + p.colunas + " colunas, " + p.linhasRespostas + " linha(s) de resposta, " + (p.recusas || 0) + " recusa(s) registrada(s)"
         : "Problema: " + (p.erro || "cabeçalho não confere");
     }).catch(function (e) {
       statusServidor = null;

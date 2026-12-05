@@ -102,6 +102,7 @@
         $("titulo-etapa").focus();
       } else {
         apagarTudo();
+        registrarRecusa();
         mostrarTela("tela-recusa");
       }
     });
@@ -288,6 +289,30 @@
         clearTimeout(timer);
         $("status-envio").hidden = true;
       });
+  }
+
+  /* ---------------- Registro anônimo da recusa ----------------
+   * Envia só {acao:"registrarRecusa"}: nenhuma resposta, data, hora ou identificador.
+   * O Apps Script grava uma linha com o valor 1 na aba Registro_Recusas.
+   * Não bloqueia a tela: se falhar, a recusa simplesmente não é contada. */
+  var recusaRegistrada = false;
+  function registrarRecusa() {
+    if (recusaRegistrada) return;
+    recusaRegistrada = true;
+    var url = (CFG.ENDPOINT_URL || "").trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) return;
+    try {
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ acao: "registrarRecusa" }),
+        redirect: "follow",
+        credentials: "omit",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
+        keepalive: true            // conclui o envio mesmo que a pessoa feche a página
+      }).catch(function () { /* sem nova tentativa */ });
+    } catch (e) { /* idem */ }
   }
 
   /* ---------------- Pós-envio e devolutiva ---------------- */

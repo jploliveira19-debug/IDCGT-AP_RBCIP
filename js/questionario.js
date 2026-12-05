@@ -794,7 +794,7 @@ window.QUESTIONARIO = {
     {
       "codigo": "Q24",
       "bloco": "Práticas organizacionais",
-      "texto": "Na RBCIP, as chefias incentivam a participação dos profissionais em ações de desenvolvimento.",
+      "texto": "Na RBCIP, a gestão incentiva a participação dos profissionais em ações de desenvolvimento.",
       "tipo": "Ordinal",
       "tema": "Suporte ao desenvolvimento",
       "formato": "escala_nsa",
